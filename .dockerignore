@@ -1,4 +1,15 @@
+
 __pycache__/
+*.py[cod]
 .pytest_cache/
+.pytest_cache
 .git/
+.gitignore
 .env
+.env.*
+.venv/
+venv/
+tests/
+.github/
+.coverage
+
