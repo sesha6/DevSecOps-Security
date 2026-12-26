@@ -33,10 +33,10 @@ jobs:
           scan-ref: .
           severity: HIGH,CRITICAL
           exit-code: "1"
-       - name: Build container
-  run: |
-    docker build --pull \
-      -t devsecops-demo:${{ github.sha }} .   
+      - name: Build container
+        run: |
+         docker build --pull \
+         -t devsecops-demo:${{ github.sha }} .   
       - name: Trivy image scan
   uses: aquasecurity/trivy-action@master
   with:
