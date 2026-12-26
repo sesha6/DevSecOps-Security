@@ -1,4 +1,6 @@
+
 name: DevSecOps CI
+
 on:
   push:
     branches: [main]
@@ -12,20 +14,28 @@ permissions:
 jobs:
   test-and-scan:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r app/requirements.txt
           pip install pytest bandit
+
       - name: Unit tests
         run: pytest -q
+
       - name: Bandit source scan
         run: bandit -r app -ll
+
       - name: Trivy filesystem scan
         uses: aquasecurity/trivy-action@master
         with:
@@ -33,14 +43,16 @@ jobs:
           scan-ref: .
           severity: HIGH,CRITICAL
           exit-code: "1"
+
       - name: Build container
         run: |
-         docker build --pull \
-         -t devsecops-demo:${{ github.sha }} .   
+          docker build --pull \
+            -t devsecops-demo:${{ github.sha }} .
+
       - name: Trivy image scan
-  uses: aquasecurity/trivy-action@master
-  with:
-    image-ref: devsecops-demo:${{ github.sha }}
-    format: table
-    severity: HIGH,CRITICAL
-    exit-code: "1"
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: devsecops-demo:${{ github.sha }}
+          format: table
+          severity: HIGH,CRITICAL
+          exit-code: "1"
